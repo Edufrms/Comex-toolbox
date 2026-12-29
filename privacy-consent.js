@@ -72,7 +72,7 @@
     const heading = document.createElement("h2"); heading.textContent = t.title;
     const description = document.createElement("p"); description.textContent = t.description;
     const policy = document.createElement("a");
-    policy.href = english ? "privacy.html" : "privacidad.html"; policy.textContent = t.policy;
+    policy.href = english ? "/privacy.html" : "/privacidad.html"; policy.textContent = t.policy;
     const actions = document.createElement("div"); actions.className = "analytics-consent-actions";
     actions.append(button(t.reject, () => choose("no"), "analytics-consent-reject"),
       button(t.accept, () => choose("yes"), "analytics-consent-accept"));
