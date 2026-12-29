@@ -33,7 +33,7 @@
     },
     {
       cat: "Formación y Recursos",
-      keywords: ["curso","formacion","recursos","guia","tutorial","contenedor","searates","marinetraffic","icontainers","aprende","logistica"],
+      keywords: ["curso","formacion","recursos","guia","tutorial","contenedor","searates","cubicaje","cbm","load calculator","calculadora de carga","cargo volume","marinetraffic","icontainers","aprende","logistica"],
       answer: () => "Parece que buscas <strong>formación y recursos</strong> prácticos."
     }
   ];
