@@ -1,0 +1,5 @@
+# Only Deploy Previews use the static package. Existing Netlify production settings,
+# GitHub Pages, the Vite command and the independent India build are not changed.
+[context.deploy-preview]
+  command = "node scripts/build-preview.mjs"
+  publish = "dist-preview"
