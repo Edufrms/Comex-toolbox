@@ -3,12 +3,14 @@ API FastAPI para extraer correos electrónicos de URLs.
 """
 import os
 import tempfile
+import shutil
 from pathlib import Path
 from typing import Optional
 import pandas as pd
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from starlette.background import BackgroundTask
 import aiofiles
 from scraper import EmailScraper
 import logging
@@ -73,12 +75,15 @@ async def upload_file(file: UploadFile = File(...)):
     
     Procesa el archivo, extrae correos de cada URL y devuelve un Excel actualizado.
     """
+    request_dir = None
+    response_owns_dir = False
     try:
         # Validar tipo de archivo
         if not file.filename:
             raise HTTPException(status_code=400, detail="Nombre de archivo no proporcionado")
         
-        file_ext = Path(file.filename).suffix.lower()
+        safe_name = Path(file.filename.replace('\\', '/')).name
+        file_ext = Path(safe_name).suffix.lower()
         if file_ext not in ['.xlsx', '.xls', '.csv']:
             raise HTTPException(
                 status_code=400, 
@@ -86,7 +91,7 @@ async def upload_file(file: UploadFile = File(...)):
             )
         
         # Leer contenido del archivo
-        content = await file.read()
+        content = await file.read(MAX_FILE_SIZE + 1)
         
         # Validar tamaño
         if len(content) > MAX_FILE_SIZE:
@@ -96,11 +101,12 @@ async def upload_file(file: UploadFile = File(...)):
             )
         
         # Guardar temporalmente
-        temp_input = TEMP_DIR / f"input_{file.filename}"
+        request_dir = Path(tempfile.mkdtemp(prefix="upload-", dir=TEMP_DIR))
+        temp_input = request_dir / f"input{file_ext}"
         async with aiofiles.open(temp_input, 'wb') as f:
             await f.write(content)
         
-        logger.info(f"Archivo recibido: {file.filename} ({len(content)} bytes)")
+        logger.info(f"Archivo recibido: {len(content)} bytes ({file_ext})")
         
         # Leer archivo con pandas
         try:
@@ -152,29 +158,35 @@ async def upload_file(file: UploadFile = File(...)):
         df['Correos'] = df[url_column].map(results).fillna('')
         
         # Generar archivo de salida
-        output_filename = f"resultado_{Path(file.filename).stem}.xlsx"
-        temp_output = TEMP_DIR / output_filename
+        output_filename = f"resultado_{Path(safe_name).stem}.xlsx"
+        temp_output = request_dir / "result.xlsx"
         
         # Guardar Excel
         df.to_excel(temp_output, index=False, engine='openpyxl')
         
-        logger.info(f"Archivo generado: {output_filename}")
+        logger.info("Archivo de resultado generado")
         
         # Limpiar archivo temporal de entrada
         temp_input.unlink(missing_ok=True)
         
         # Devolver archivo
-        return FileResponse(
+        response = FileResponse(
             path=str(temp_output),
             filename=output_filename,
-            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            background=BackgroundTask(shutil.rmtree, request_dir, ignore_errors=True),
         )
+        response_owns_dir = True
+        return response
         
     except HTTPException:
         raise
     except Exception as e:
         logger.error(f"Error en upload: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
+    finally:
+        if request_dir is not None and not response_owns_dir:
+            shutil.rmtree(request_dir, ignore_errors=True)
 
 
 @app.get("/api/status")
