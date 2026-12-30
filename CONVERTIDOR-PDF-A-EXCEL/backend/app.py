@@ -30,11 +30,16 @@ async def convert(
         return JSONResponse({"error":"No files provided"}, status_code=400)
 
     frames = []
+    max_bytes = MAX_MB * 1024 * 1024
     for f in files:
-        if not f.filename.lower().endswith(".pdf"):
+        if not f.filename or not f.filename.lower().endswith(".pdf"):
             return JSONResponse({"error": f"Solo se aceptan PDF: {f.filename}"}, status_code=400)
-        data = await f.read()
-        if len(data) > MAX_MB * 1024 * 1024:
+        # UploadFile may already know the multipart size. Avoid reading large files
+        # into Python memory; also enforce the limit when size metadata is absent.
+        if f.size is not None and f.size > max_bytes:
+            return JSONResponse({"error": f"{f.filename} supera el límite de {MAX_MB}MB"}, status_code=413)
+        data = await f.read(max_bytes + 1)
+        if len(data) > max_bytes:
             return JSONResponse({"error": f"{f.filename} supera el límite de {MAX_MB}MB"}, status_code=413)
         text = read_pdf_text(data)
         if not text.strip():
@@ -56,7 +61,9 @@ async def convert(
         out = out[out["Telefono"].str.strip() != ""]
 
     buf = io.BytesIO()
-    with pd.ExcelWriter(buf, engine="xlsxwriter") as w:
+    # PDF-derived text must remain data, never an executable spreadsheet formula.
+    with pd.ExcelWriter(buf, engine="xlsxwriter",
+                        engine_kwargs={"options": {"strings_to_formulas": False}}) as w:
         out.to_excel(w, index=False, sheet_name="Contactos")
     buf.seek(0)
     return StreamingResponse(
