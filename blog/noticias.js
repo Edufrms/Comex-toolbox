@@ -52,7 +52,7 @@ const noticias = [
     titulo: "Plan de Internacionalización — Parte 1: conceptos fundamentales",
     resumen: "Los conceptos básicos que toda empresa debe conocer antes de dar el salto al mercado internacional.",
     fecha: "2025-05-30",
-    imagen: "../img/Qué-es-ComexToolbox.webp",
+    imagen: "imagen/Plan1.webp",
     enlace: "Plan_de_Internacionalización_1.html",
     categoria: "guias",
     tags: ["Internacionalización", "Guía"],
