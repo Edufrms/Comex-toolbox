@@ -3,13 +3,13 @@
   <!-- Páginas principales -->
   <url>
     <loc>https://comextoolbox.com/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/index-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -46,25 +46,25 @@
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/TradeMap.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/TradeMap-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/market-access-map.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/market-access-map-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -84,13 +84,13 @@
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/taric-consultation.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/taric-consultation-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -134,25 +134,25 @@
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/datacomex.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/datacomex-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/un-comtrade.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/un-comtrade-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -220,13 +220,13 @@
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/access2markets.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/access2markets-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -312,13 +312,13 @@
   <!-- Logística y transporte -->
   <url>
     <loc>https://comextoolbox.com/tools/load-calculator.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/load-calculator-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -338,13 +338,13 @@
   <!-- Regulaciones agrícolas y alimentarias -->
   <url>
     <loc>https://comextoolbox.com/tools/FAOLEX-Database.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/FAOLEX-Database-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -402,13 +402,13 @@
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/Globaltrade.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/tools/Globaltrade-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -521,13 +521,13 @@
   <!-- Comparador de herramientas (español e inglés) -->
   <url>
     <loc>https://comextoolbox.com/comparador.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://comextoolbox.com/comparador-en.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
