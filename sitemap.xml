@@ -416,7 +416,7 @@
   <!-- Blog - Página principal -->
   <url>
     <loc>https://comextoolbox.com/blog/</loc>
-    <lastmod>2026-05-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -530,5 +530,11 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://comextoolbox.com/blog/priorizar-mercados-exportacion-2027.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

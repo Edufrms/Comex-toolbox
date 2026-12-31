@@ -5,6 +5,17 @@
 
 const noticias = [
   {
+    titulo: "Cómo priorizar mercados de exportación en 2027: de 10 a 3 destinos",
+    resumen: "Una matriz práctica para comparar demanda importadora, exportaciones españolas y requisitos de acceso antes de elegir dónde buscar clientes.",
+    fecha: "2026-12-31",
+    imagen: "../img/about-platform-800.webp",
+    enlace: "priorizar-mercados-exportacion-2027.html",
+    categoria: "guias",
+    tags: ["Selección de mercados", "Exportación", "Inteligencia comercial"],
+    lectura: "6 min",
+    destacado: false
+  },
+  {
     titulo: "Radar Comex #2 — Semana del 18 al 22 de mayo de 2026",
     resumen: "UE y México sellan su nuevo acuerdo comercial, una semana cargada de inflación, PIB y consumo, y el Eurogrupo debate competitividad y respuesta fiscal en un entorno más proteccionista.",
     fecha: "2026-05-22",
