@@ -13,7 +13,7 @@ const noticias = [
     categoria: "guias",
     tags: ["Selección de mercados", "Exportación", "Inteligencia comercial"],
     lectura: "6 min",
-    destacado: false
+    destacado: true
   },
   {
     titulo: "Radar Comex #2 — Semana del 18 al 22 de mayo de 2026",
@@ -24,7 +24,7 @@ const noticias = [
     categoria: "radar",
     tags: ["Acuerdos comerciales", "Macroeconomía", "Unión Europea", "México", "Exportaciones"],
     lectura: "8 min",
-    destacado: true
+    destacado: false
   },
   {
     titulo: "Radar Comex #1 — Semana del 11 al 17 de mayo de 2026",
@@ -35,7 +35,7 @@ const noticias = [
     categoria: "radar",
     tags: ["Energía", "Geopolítica", "Acuerdos comerciales"],
     lectura: "8 min",
-    destacado: true
+    destacado: false
   },
   {
     titulo: "¿Cómo afecta el conflicto entre India y Pakistán al comercio internacional?",
@@ -92,15 +92,12 @@ function crearCard(noticia) {
     .join('');
 
   var badgeHTML = noticia.destacado
-    ? '<span class="card-badge-new">✦ Última edición</span>'
+    ? '<span class="card-badge-new">✦ Última publicación</span>'
     : '';
 
   var lecturaHTML = noticia.lectura
     ? '<span class="card-read">' + noticia.lectura + '</span>'
     : '';
-
-  var rightOpen  = noticia.destacado ? '<div class="card-right">' : '';
-  var rightClose = noticia.destacado ? '</div>' : '';
 
   article.innerHTML =
     '<a href="' + noticia.enlace + '" class="card-img-link" tabindex="-1" aria-hidden="true">' +
@@ -111,7 +108,6 @@ function crearCard(noticia) {
         badgeHTML +
       '</div>' +
     '</a>' +
-    rightOpen +
     '<div class="card-body">' +
       '<div class="card-meta">' +
         '<time datetime="' + noticia.fecha + '" class="card-date">' + formatFecha(noticia.fecha) + '</time>' +
@@ -123,8 +119,7 @@ function crearCard(noticia) {
     '<div class="card-footer">' +
       '<a href="' + noticia.enlace + '" class="card-link" aria-label="Leer: ' + noticia.titulo + '">Leer artículo</a>' +
       '<div class="card-tags">' + tagsHTML + '</div>' +
-    '</div>' +
-    rightClose;
+    '</div>';
 
   return article;
 }
