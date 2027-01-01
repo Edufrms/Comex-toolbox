@@ -9,6 +9,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 import logging
+from public_http import public_get, UnsafeDestination
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -50,10 +51,7 @@ class EmailScraper:
         """
         self.delay = delay
         self.timeout = timeout
-        self.session = requests.Session()
-        self.session.headers.update({
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        })
+        self.user_agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
     
     def extract_emails_from_text(self, text: str) -> Set[str]:
         """
@@ -115,7 +113,7 @@ class EmailScraper:
                     emails.update(self.extract_emails_from_text(attr_value))
                     
         except Exception as e:
-            logger.warning(f"Error al parsear HTML de {url}: {e}")
+            logger.warning("Error al parsear HTML (%s)", type(e).__name__)
         
         return emails
     
@@ -136,8 +134,8 @@ class EmailScraper:
             if not url.startswith(('http://', 'https://')):
                 url = 'https://' + url
             
-            logger.info(f"Visitando: {url}")
-            response = self.session.get(url, timeout=self.timeout, allow_redirects=True)
+            logger.info("Visitando página pública")
+            response = public_get(url, timeout=self.timeout, user_agent=self.user_agent)
             response.raise_for_status()
             
             # Extraer correos de la página principal
@@ -152,10 +150,10 @@ class EmailScraper:
                     contact_url = urljoin(base_url, route)
                     time.sleep(self.delay * 0.5)  # Delay más corto para rutas secundarias
                     
-                    contact_response = self.session.get(
-                        contact_url, 
-                        timeout=self.timeout, 
-                        allow_redirects=True
+                    contact_response = public_get(
+                        contact_url,
+                        timeout=self.timeout,
+                        user_agent=self.user_agent
                     )
                     
                     if contact_response.status_code == 200:
@@ -164,19 +162,21 @@ class EmailScraper:
                             contact_url
                         )
                         emails.update(contact_emails)
-                        logger.info(f"Encontrados {len(contact_emails)} correos en {contact_url}")
+                        logger.info("Encontrados %s correos en ruta de contacto", len(contact_emails))
                         
-                except requests.RequestException:
+                except (requests.RequestException, UnsafeDestination):
                     # Si falla una ruta, continuar con la siguiente
                     continue
                 except Exception as e:
-                    logger.warning(f"Error al visitar {contact_url}: {e}")
+                    logger.warning("Error en ruta de contacto (%s)", type(e).__name__)
                     continue
             
+        except UnsafeDestination:
+            logger.warning("Destino descartado por política de consulta pública")
         except requests.RequestException as e:
-            logger.error(f"Error al obtener {url}: {e}")
+            logger.error("Error de consulta HTTP (%s)", type(e).__name__)
         except Exception as e:
-            logger.error(f"Error inesperado con {url}: {e}")
+            logger.error("Error de consulta (%s)", type(e).__name__)
         
         return url, emails
     
@@ -194,7 +194,7 @@ class EmailScraper:
         total = len(urls)
         
         for idx, url in enumerate(urls, 1):
-            logger.info(f"Procesando {idx}/{total}: {url}")
+            logger.info("Procesando %s/%s", idx, total)
             
             # Usar run_in_executor para no bloquear el event loop
             loop = asyncio.get_event_loop()
